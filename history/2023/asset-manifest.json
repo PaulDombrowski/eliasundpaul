@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/history/2023/static/css/main.db45eaf9.css",
+    "main.js": "/history/2023/static/js/main.b1f2f383.js",
+    "static/js/358.e71a3f84.chunk.js": "/history/2023/static/js/358.e71a3f84.chunk.js",
+    "static/media/enlarge_download.png": "/history/2023/static/media/enlarge_download.9ebd4f2368aeb0a0a3ba.png",
+    "static/media/Amelina Script.ttf": "/history/2023/static/media/Amelina Script.c6303ae9f5b83e9cb619.ttf",
+    "static/media/hypik.ttf": "/history/2023/static/media/hypik.885d1c1c95f94a4ee623.ttf",
+    "index.html": "/history/2023/index.html"
+  },
+  "entrypoints": [
+    "static/css/main.db45eaf9.css",
+    "static/js/main.b1f2f383.js"
+  ]
+}
