@@ -1,0 +1,1248 @@
+/* App.css */
+
+.era-2023 {
+  animation: backgroundFade 8s linear infinite;
+  background-color: rgb(254, 103, 141, 1);
+}
+
+
+/* Der Rest Ihres existierenden CSS */
+
+
+/* Der Rest Ihres existierenden CSS */
+
+
+/* Der Rest Ihres existierenden CSS */
+
+
+.era-2023 .snow-container {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 100vh;
+  width: 100vw;
+  max-width: 1200px;
+  background-image: url('../../public/archive/2023/enlarge_download.png');
+  background-size: cover;
+  background-position: top center;
+  z-index: 1;
+  overflow: hidden; /* Stellt sicher, dass das pseudo-Element innerhalb der Grenzen bleibt */
+}
+
+.era-2023 .snow-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to right, rgba(254, 103, 141, 1) 0%, rgba(254, 103, 141, 0) 10%, rgba(254, 103, 141, 0) 90%, rgba(254, 103, 141, 1) 100%);
+  z-index: -1;
+}
+
+/* Rest Ihres CSS */
+
+
+/* Rest Ihres CSS */
+
+
+/* Weitere Media Queries können hinzugefügt werden, um den Effekt weiter anzupassen */
+
+
+/* Rest Ihres CSS */
+
+.era-2023 .title {
+  font-size: 110px;
+
+}
+
+
+@media (max-width: 600px) {
+  .era-2023 .snow-container {
+    background-position: top left 20%;
+  }
+
+    .era-2023 .title {
+      font-size: 80px;
+
+  }
+}
+
+
+
+
+
+.era-2023 .flex-container {
+  position: relative;
+  z-index: 2; /* Über dem Hintergrund */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* Anpassung für Scrollen */
+  margin: auto;
+  width: 85%;
+  max-width: 800px;
+
+  /* Füge hinzu, falls benötigt: overflow-y: auto; */
+}
+
+@media (min-width: 900px) {
+  .era-2023 .flex-container {
+      width: 60%;
+
+      
+  }
+}
+
+
+
+/*titel*/
+
+@keyframes y2023-colorChange {
+  0%, 100% {
+    color: rgb(251, 251, 251);
+  }
+  50% {
+    color: rgb(253, 1, 64)
+  }
+}
+
+
+.era-2023 .title {
+  animation: y2023-colorChange  8s linear infinite;
+  
+  font-family: 'HYPIK';
+  width: 100%;
+  text-align: center;
+}
+
+
+
+.era-2023 .text {
+  width: 100%;
+  text-align: center;
+  color: rgb(242, 209, 209);
+  font-family: 'Arial Black', Arial, sans-serif;
+  font-size: 40px
+
+  
+}
+
+
+
+
+
+@media (max-width: 600px) {
+  .era-2023 .text {
+      font-size: 14px; /* Kleinere Größe für Mobilgeräte */
+  }
+}
+
+.era-2023 .image, .era-2023 .video, .era-2023 .spotify-playlist {
+  width: 100%; /* Volle Breite der Flexbox */
+  margin: 10px 0; /* Abstand oben und unten */
+}
+
+/* Basisstil für die Bilder */
+.era-2023 .image {
+  animation: y2023-float 6s ease-in-out infinite;
+}
+
+/* Keyframes für die Schweben-Animation */
+@keyframes y2023-float {
+  0% {
+      transform: translateY(0);
+  }
+  50% {
+      transform: translateY(-20px); /* Verändern Sie diesen Wert für mehr/weniger Höhe */
+  }
+  100% {
+      transform: translateY(0);
+  }
+}
+
+
+
+
+
+
+
+
+/* bewegter Schriftzug */
+
+
+@keyframes y2023-slideHorizontal {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes y2023-slideVertical {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+.era-2023 .marquee {
+  position: absolute;
+  white-space: nowrap;
+  overflow: hidden;
+  font-family: 'Amelina Script';
+  font-size: 30px;
+  color: rgb(255, 0, 140);
+  animation: y2023-colorChange 8s linear infinite;
+}
+
+.era-2023 .marquee.horizontal span {
+  display: inline-block;
+  animation: y2023-slideHorizontal 90s linear infinite;
+}
+
+.era-2023 .marquee.vertical span {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  animation: y2023-slideVertical 90s linear infinite;
+}
+
+/* Positionierung der Marquee-Elemente */
+.era-2023 .top, .era-2023 .bottom {
+  left: 0;
+  right: 0;
+  height: 40px; /* Höhe des Lauftextes */
+}
+
+.era-2023 .top {
+  top: 0;
+}
+
+.era-2023 .bottom {
+  bottom: 0;
+  transform: rotate(180deg); /* Text umdrehen */
+}
+
+.era-2023 .left, .era-2023 .right {
+  top: 0;
+  bottom: 0;
+  width: 40px; /* Breite des Lauftextes */
+}
+
+.era-2023 .left {
+  left: 0;
+}
+
+.era-2023 .right {
+  right: 0;
+  transform: rotate(180deg); /* Text umdrehen für rechte Seite */
+}
+
+
+
+/* CSS für alle <a>-Tags */
+.era-2023 a {
+  color: inherit; /* Erbt die Farbe vom umgebenden Element */
+  text-decoration: none; /* Entfernt die Unterstreichung */
+  font-family: inherit; /* Erbt die Schriftart vom umgebenden Element */
+  /* Fügen Sie hier weitere Stile hinzu, falls benötigt */
+}
+
+/* Schriftarten */
+
+/* Hintergrundfarbe mit Animation */
+.era-2024 {
+  animation: backgroundFade 8s linear infinite;
+  background-color: rgb(254, 103, 141, 1);
+  margin: 0;
+  overflow-y: scroll; /* Scrollbarkeit für den Hauptinhalt */
+}
+
+/* Hintergrund mit nahtlos gespiegelt schwebenden Engeln */
+.era-2024 .angel-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../../public/enlarge_download.png'), url('../../public/enlarge_download.png');
+  background-size: auto 100%; /* Füllt die Höhe vollständig aus */
+  background-position: center; /* Bild wird zentriert */
+  background-repeat: repeat-x; /* Horizontal wiederholen */
+  transform: scaleX(-1); /* Spiegelung entlang der X-Achse */
+  background-color: white; /* Weißer Hintergrund für Ränder */
+  z-index: -2;
+}
+
+/* Glitzernder Schneefall */
+.era-2024 .snowfall {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* Flexbox für den Inhalt */
+.era-2024 .flex-container {
+  position: relative;
+  z-index: 2; /* Über fixiertem Hintergrund */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  margin: auto;
+  width: 85%;
+  max-width: 800px;
+  padding-bottom: 100px; /* Platz für Scrollbarkeit */
+}
+
+/* Links ohne Unterstreichung */
+.era-2024 a {
+  text-decoration: none;
+}
+
+.era-2024 a:hover {
+  text-decoration: none;
+}
+
+/* Marquee-Animation */
+.era-2024 .marquee-container {
+  position: absolute;
+  z-index: 3;
+}
+
+.era-2024 .marquee {
+  position: absolute;
+  white-space: nowrap;
+  overflow: hidden;
+  font-family: 'Amelina Script';
+  font-size: 30px;
+  color: rgb(255, 0, 140);
+  animation: y2024-colorChange 8s linear infinite;
+}
+
+.era-2024 .marquee.horizontal span {
+  display: inline-block;
+  animation: y2024-slideHorizontal 90s linear infinite;
+}
+
+.era-2024 .marquee.vertical span {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  animation: y2024-slideVertical 90s linear infinite;
+}
+
+@keyframes y2024-slideHorizontal {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes y2024-slideVertical {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+.era-2024 .top, .era-2024 .bottom {
+  left: 0;
+  right: 0;
+  height: 40px;
+}
+
+.era-2024 .top {
+  top: 0;
+}
+
+.era-2024 .bottom {
+  bottom: 0;
+  transform: rotate(180deg);
+}
+
+.era-2024 .left, .era-2024 .right {
+  top: 0;
+  bottom: 0;
+  width: 40px;
+}
+
+.era-2024 .left {
+  left: 0;
+}
+
+.era-2024 .right {
+  right: 0;
+  transform: rotate(180deg);
+}
+
+/* Titel mit glitzerndem Effekt */
+.era-2024 .title {
+  animation: y2024-colorChange 8s linear infinite, y2024-floatTitle 4s ease-in-out infinite;
+  font-family: 'Hypik';
+  font-size: 110px;
+  color: white;
+  text-align: center;
+  text-shadow: 0 0 10px gold, 0 0 20px pink;
+}
+
+@keyframes y2024-colorChange {
+  0%, 100% {
+    color: rgb(251, 251, 251);
+  }
+  50% {
+    color: rgb(196, 164, 249);
+  }
+}
+
+@keyframes y2024-floatTitle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.1);
+  }
+}
+
+/* Textbereich */
+.era-2024 .text {
+  width: 100%;
+  text-align: center;
+  color: rgb(255, 255, 255);
+  font-family: 'text';
+  font-size: 30px;
+  line-height: 1.6;
+  animation: y2024-floatText 6s ease-in-out infinite;
+  margin: 20px 0; /* Abstand für Scrollen */
+}
+
+@keyframes y2024-floatText {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Schwebende Bilder */
+.era-2024 .image {
+  width: 100%;
+  animation: y2024-angelGlow 6s ease-in-out infinite, y2024-floatImage 4s ease-in-out infinite;
+  margin: 20px 0; /* Abstand für Scrollen */
+}
+
+@keyframes y2024-angelGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 30px rgb(255, 222, 165)) drop-shadow(0 0 30px pink);
+  }
+  50% {
+    filter: drop-shadow(0 0 50px pink) drop-shadow(0 0 50px rgb(255, 236, 130));
+  }
+}
+
+@keyframes y2024-floatImage {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Responsive Anpassungen */
+@media (max-width: 600px) {
+  .era-2024 .title {
+    font-size: 80px;
+  }
+
+  .era-2024 .text {
+    font-size: 20px;
+  }
+}
+
+/* Schriftarten */
+
+.era-2025 {
+  margin: 0;
+  overflow-y: auto; /* Scrollbarkeit für den Hauptinhalt */
+}
+
+/* Hintergrund mit nahtlos gespiegelt schwebenden Engeln */
+.era-2025 .angel-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../../public/enlarge_download.png'), url('../../public/enlarge_download.png');
+  background-size: auto 100%; /* Füllt die Höhe vollständig aus */
+  background-position: center; /* Bild wird zentriert */
+  background-repeat: repeat-x; /* Horizontal wiederholen */
+  transform: scaleX(-1); /* Spiegelung entlang der X-Achse */
+  background-color: white; /* Weißer Hintergrund für Ränder */
+  z-index: -2;
+}
+
+/* Glitzernder Schneefall */
+.era-2025 .snowfall {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* Flexbox für den Inhalt */
+.era-2025 .flex-container {
+  position: relative;
+  z-index: 2; /* Über 3D-Hintergrund */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  margin: auto;
+  width: 85%;
+  max-width: 800px;
+  padding-bottom: 100px; /* Platz für Scrollbarkeit */
+}
+
+/* Links ohne Unterstreichung */
+.era-2025 a {
+  text-decoration: none;
+}
+
+.era-2025 a:hover {
+  text-decoration: none;
+}
+
+/* Marquee-Animation */
+.era-2025 .marquee-container {
+  position: absolute;
+  z-index: 3;
+}
+
+.era-2025 .marquee {
+  position: absolute;
+  white-space: nowrap;
+  overflow: hidden;
+  font-family: 'Amelina Script';
+  font-size: 30px;
+  color: rgb(255, 0, 140);
+  animation: colorChange 8s linear infinite;
+}
+
+.era-2025 .marquee.horizontal span {
+  display: inline-block;
+  animation: y2025-slideHorizontal 90s linear infinite;
+}
+
+.era-2025 .marquee.vertical span {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  animation: y2025-slideVertical 90s linear infinite;
+}
+
+@keyframes y2025-slideHorizontal {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes y2025-slideVertical {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+.era-2025 .top, .era-2025 .bottom {
+  left: 0;
+  right: 0;
+  height: 40px;
+}
+
+.era-2025 .top {
+  top: 0;
+}
+
+.era-2025 .bottom {
+  bottom: 0;
+  transform: rotate(180deg);
+}
+
+.era-2025 .left, .era-2025 .right {
+  top: 0;
+  bottom: 0;
+  width: 40px;
+}
+
+.era-2025 .left {
+  left: 0;
+}
+
+.era-2025 .right {
+  right: 0;
+  transform: rotate(180deg);
+}
+
+/* Titel mit glitzerndem Effekt */
+.era-2025 .title {
+  font-family: 'Butterfly', 'Olupus', 'Love Script', 'Hypik', cursive;
+  font-size: clamp(36px, 8vw, 72px);
+  text-align: center;
+  color: #000000;
+  text-shadow: none;
+  letter-spacing: 0.16em;
+  will-change: transform, text-shadow;
+  display: inline-block;
+}
+
+.era-2025 .title-shimmer {
+  background-image: linear-gradient(
+    120deg,
+    rgba(0, 0, 0, 0.85),
+    rgba(0, 0, 0, 0.9),
+    rgba(255, 140, 180, 0.9),
+    rgba(0, 0, 0, 0.9)
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Textbereich */
+.era-2025 .text {
+  width: 100%;
+  text-align: center;
+  font-family: 'text';
+  font-size: 30px;
+  line-height: 1.6;
+  animation: y2025-floatText 6s ease-in-out infinite;
+  margin: 20px 0; /* Abstand für Scrollen */
+  position: relative;
+  /* Klarer Scroll-Verlauf mit Outline */
+  background-image: linear-gradient(
+    120deg,
+    #000000,
+    #5b3a30,
+    #c48ad9,
+    #ffcf6a,
+    #c48ad9,
+    #5b3a30,
+    #000000
+  );
+  background-size: 320% 100%;
+  background-position: calc((var(--scroll-pos, 0) * 0.8px)) 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  -webkit-text-stroke: 0.5px #000000;
+}
+
+.era-2025 .sparkle-char {
+  display: inline-block;
+  color: #000000; /* schwarze Sterne */
+  text-shadow: none;
+  animation: y2025-driftSparkle 7s ease-in-out infinite;
+  font-size: 36px;
+  margin: 0 2px;
+}
+
+.era-2025 .sparkle-char.slow {
+  animation: y2025-repelSparkle 11s ease-in-out infinite;
+}
+
+.era-2025 .sparkle-char.fast {
+  animation: y2025-spinSparkle 3s linear infinite;
+}
+
+.era-2025 .sparkle-char.big {
+  font-size: 46px;
+}
+
+.era-2025 .sparkle-char.comet {
+  position: relative;
+  padding-left: 10px;
+}
+
+.era-2025 .sparkle-char.comet::before {
+  content: '';
+  position: absolute;
+  left: -22px;
+  top: 50%;
+  width: 20px;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    rgba(255, 215, 0, 0),
+    rgba(255, 215, 0, 0.9)
+  );
+  transform: translateY(-50%);
+}
+
+@keyframes y2025-spinSparkle {
+  0% {
+    transform: rotate(0deg) translateY(0) translateX(0) scale(1);
+  }
+  50% {
+    transform: rotate(260deg) translateY(-8px) translateX(6px) scale(1.15);
+  }
+  100% {
+    transform: rotate(360deg) translateY(0) translateX(0) scale(1);
+  }
+}
+
+@keyframes y2025-driftSparkle {
+  0% {
+    transform: translateX(0) translateY(0) scale(1);
+  }
+  25% {
+    transform: translateX(-3px) translateY(-5px) scale(1.05);
+  }
+  50% {
+    transform: translateX(4px) translateY(-2px) scale(0.97);
+  }
+  75% {
+    transform: translateX(-2px) translateY(3px) scale(1.03);
+  }
+  100% {
+    transform: translateX(0) translateY(0) scale(1);
+  }
+}
+
+@keyframes y2025-repelSparkle {
+  0% {
+    transform: translateX(0) translateY(0) scale(1);
+  }
+  20% {
+    transform: translateX(-6px) translateY(-10px) scale(1.1);
+  }
+  40% {
+    transform: translateX(8px) translateY(4px) scale(0.95);
+  }
+  60% {
+    transform: translateX(-4px) translateY(8px) scale(1.08);
+  }
+  80% {
+    transform: translateX(5px) translateY(-6px) scale(0.97);
+  }
+  100% {
+    transform: translateX(0) translateY(0) scale(1);
+  }
+}
+
+/* etwas mehr „Zufall“ über unterschiedliche Größen & Geschwindigkeiten */
+.era-2025 .text .sparkle-char:nth-of-type(3n) {
+  font-size: 32px;
+  animation-duration: 4.2s;
+}
+
+.era-2025 .text .sparkle-char:nth-of-type(4n) {
+  font-size: 40px;
+  animation-duration: 6s;
+}
+
+.era-2025 .text .sparkle-char:nth-of-type(5n) {
+  font-size: 50px;
+  animation-duration: 4.3s;
+  animation-timing-function: ease-in-out;
+}
+
+.era-2025 .sparkle-line {
+  display: inline-block;
+}
+
+.era-2025 .spin-line {
+  animation: y2025-cometLine 10s ease-in-out infinite;
+}
+
+@keyframes y2025-cometLine {
+  0% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(6px) translateY(-5px) rotate(2deg);
+  }
+  50% {
+    transform: translateX(-8px) translateY(3px) rotate(-3deg);
+  }
+  75% {
+    transform: translateX(4px) translateY(-6px) rotate(1deg);
+  }
+  100% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+  }
+}
+
+/* kleinere, aber unterschiedliche Top-Sterne */
+.era-2025 .top-stars .sparkle-char {
+  font-size: 20px;
+}
+
+.era-2025 .top-stars .sparkle-char:nth-of-type(2n) {
+  font-size: 24px;
+}
+
+.era-2025 .top-stars .sparkle-char:nth-of-type(3) {
+  font-size: 18px;
+}
+@keyframes y2025-spinLine {
+  0% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes y2025-floatText {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+
+
+/* Schwebende Bilder */
+.era-2025 .image {
+  width: 100%;
+  animation: y2025-angelGlow 6s ease-in-out infinite, y2025-floatImage 4s ease-in-out infinite;
+  margin: 20px 0; /* Abstand für Scrollen */
+}
+
+/* Startseite (weiße Fläche) */
+.era-2025 .start-root {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  overflow-x: hidden;
+  background-color: #ffffff;
+}
+
+.era-2025 {
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto; /* Seite kann normal scrollen */
+  background-color: #ffffff;
+  overscroll-behavior: none; /* iOS/Safari: kein Durchscrollen in den Hintergrund */
+  scroll-behavior: smooth;
+}
+
+.era-2025 .christmas-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: transparent;
+}
+
+.era-2025 .archive-button {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 32px;
+  border: 2px solid #000;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #000;
+  font-family: 'Hypik';
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.era-2025 .archive-button:hover {
+  background-color: #000;
+  color: #ffffff;
+}
+
+.era-2025 .start-regal {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  height: 70vh;
+  max-height: 760px;
+  z-index: 0;
+  --poster-color: transparent;
+  opacity: 1;
+  animation: none;
+  touch-action: pan-y pinch-zoom;
+}
+
+@media (max-width: 768px) {
+  .era-2025 .start-regal {
+    height: 62vh;
+    max-height: none;
+    touch-action: pan-y pinch-zoom;
+  }
+}
+
+.era-2025 .model-hero {
+  width: 100%;
+  padding: 12px 16px 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.era-2025 .content-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 12px 16px 48px;
+  box-sizing: border-box;
+}
+
+.era-2025 .overlay-inner {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+@keyframes y2025-fadeInSoft {
+  0% {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Bilder im Overlay ausblenden (nur Text) */
+.era-2025 .overlay-inner .image {
+  display: none;
+}
+
+.era-2025 .postcard {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 30px 0;
+}
+
+.era-2025 .postcard-card {
+  width: min(60vw, 260px); /* etwas kleiner */
+  aspect-ratio: 3 / 2;     /* proportionale Höhe */
+  perspective: 1200px;
+}
+
+.era-2025 .postcard-card-portrait {
+  width: min(50vw, 220px);
+  aspect-ratio: 2 / 3; /* Hochformat */
+}
+
+.era-2025 .postcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: y2025-spinCard 12s linear infinite;
+}
+
+.era-2025 .postcard-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* füllt die Karte ohne weißen Rand */
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  backface-visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.5s ease, filter 0.5s ease;
+  background: linear-gradient(180deg, rgba(255, 240, 245, 0.5), rgba(255, 255, 255, 0.4));
+}
+
+.era-2025 .postcard-back {
+  transform: rotateY(180deg);
+}
+
+.era-2025 .postcard-face.loaded {
+  opacity: 1;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.25));
+}
+
+@keyframes y2025-spinCard {
+  0% {
+    transform: rotateY(0deg);
+  }
+  50% {
+    transform: rotateY(180deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+.era-2025 .postcard-video {
+  display: block;
+  width: 55%;
+  max-width: 280px;
+  margin: 16px auto 32px; /* klar zentriert */
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  outline: none;
+  border: none;
+}
+
+.era-2025 .postcard-label {
+  font-family: 'Butterfly', 'Hypik', cursive;
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: #000000;
+  margin-top: 16px;
+  margin-bottom: 6px;
+}
+
+.era-2025 .angel-inline {
+  display: block;
+  margin: 14px auto;
+  border-radius: 18px;
+  animation:
+    y2025-angelGlow 6s ease-in-out infinite,
+    y2025-floatImage 4s ease-in-out infinite;
+}
+
+.era-2025 .playlist-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 18px auto 12px;
+  padding: 12px 28px;
+  border-radius: 999px; /* stark abgerundete Ecken */
+  border: 2px solid #000000;
+  background: #000000;
+  background-size: 200% 200%; /* für Hover-Animation */
+  font-family: 'Helvetica Neue', 'Arial', sans-serif;
+  font-size: clamp(17px, 2vw, 19px);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: none;
+  color: #ffffff; /* weiße Schrift auf schwarz */
+  text-decoration: none;
+  overflow: hidden; /* für den Shine-Effekt */
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    letter-spacing 0.25s ease,
+    background-position 0.45s ease,
+    background 0.25s ease;
+}
+
+.era-2025 .playlist-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(255, 248, 200, 0.16), transparent 45%),
+    radial-gradient(circle at 80% 40%, rgba(255, 236, 170, 0.12), transparent 50%);
+  opacity: 0;
+  transform: translateX(-14%);
+  transition: opacity 0.3s ease, transform 0.45s ease;
+}
+
+.era-2025 .playlist-button:hover {
+  background: #0c0c0c;
+  background-position: 80% 20%;
+  transform: translateY(-1px) scale(1.01) rotate(-0.5deg);
+  box-shadow: 0 10px 26px rgba(255, 231, 140, 0.24), 0 4px 12px rgba(0, 0, 0, 0.35);
+  letter-spacing: 0.16em;
+}
+
+.era-2025 .playlist-button:hover::before {
+  opacity: 1;
+  transform: translateX(10%);
+}
+
+/* Text im Overlay besser lesbar */
+.era-2025 .overlay-inner .text {
+  color: #000000;
+}
+
+.era-2025 .back-button {
+  margin-top: 18px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.08);
+  color: #000000;
+  font-family: 'Hypik';
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.era-2025 .back-button:hover {
+  background: rgba(255, 0, 140, 0.5);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 0, 140, 0.6);
+}
+
+/* Layout für Start-Content mit rechter Playlist-Leiste */
+.era-2025 .content-layout {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  pointer-events: none;
+}
+
+.era-2025 .content-main {
+  pointer-events: auto;
+  max-width: 560px;
+  width: auto;
+  text-align: center;
+}
+
+.era-2025 .model-control-toggle {
+  display: none;
+}
+
+
+.era-2025 .playlist-sidebar {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+  pointer-events: auto;
+}
+
+
+.era-2025 .playlist-sidebar-title {
+  font-family: 'Butterfly', 'Hypik', cursive;
+  font-size: 40px;
+  letter-spacing: 0.18em;
+  color: #000000;
+  margin-bottom: 16px;
+}
+
+.era-2025 .playlist-toggle {
+  border: none;
+  background: transparent;
+  padding: 8px 0;
+  font-family: 'Butterfly', 'Hypik', cursive;
+  font-size: 24px;
+  cursor: pointer;
+  color: #000000;
+  text-align: right;
+  transition: color 0.25s ease, transform 0.25s ease, text-shadow 0.25s ease;
+}
+
+.era-2025 .playlist-toggle.active {
+  color: rgb(255, 0, 140);
+  text-shadow: 0 0 14px rgba(255, 0, 140, 0.7);
+  transform: translateX(-4px);
+}
+
+.era-2025 .playlist-toggle:hover {
+  color: rgb(255, 0, 140);
+  text-shadow: 0 0 10px rgba(255, 0, 140, 0.5);
+}
+
+@media (max-width: 600px) {
+  .era-2025 .playlist-sidebar {
+    position: absolute;
+    top: 16px;
+    right: 12px;
+    transform: none;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-top: 0;
+  }
+
+  .era-2025 .playlist-sidebar-title {
+    font-size: 22px;
+    margin-bottom: 8px;
+    margin-right: 0;
+  }
+
+  .era-2025 .playlist-toggle {
+    font-size: 16px;
+    padding: 4px 0;
+  }
+}
+
+.era-2025 .playlist-link {
+  text-decoration: none;
+}
+
+.era-2025 .playlist-link:hover {
+  text-decoration: none;
+}
+
+/* Archiv als Panel auf 1/3 Breite (Desktop) */
+@keyframes y2025-angelGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 30px rgb(255, 222, 165)) drop-shadow(0 0 30px pink);
+  }
+  50% {
+    filter: drop-shadow(0 0 50px pink) drop-shadow(0 0 50px rgb(255, 236, 130));
+  }
+}
+
+@keyframes y2025-floatImage {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Responsive Anpassungen */
+@media (max-width: 600px) {
+  .era-2025 .title {
+    font-size: 42px;
+    letter-spacing: 0.09em;
+  }
+
+  .era-2025 .text {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .era-2025 .model-control-toggle {
+    display: inline-block;
+  }
+
+  .era-2025 .playlist-sidebar-title {
+    font-size: 30px;
+  }
+
+  .era-2025 .playlist-toggle {
+    font-size: 18px;
+  }
+
+  .era-2025 .postcard-card {
+    width: min(80vw, 240px);
+  }
+
+  .era-2025 .postcard-video {
+    width: 70%;
+  }
+
+  .era-2025 .overlay {
+    padding-top: 30vh;
+  }
+}
+
