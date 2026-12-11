@@ -75,3 +75,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 }
 
 .hero-play { position: absolute; z-index: 2; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 14px 22px; border: 1px solid currentColor; border-radius: 30px; background: #f3eddef0; color: #651620; font: inherit; cursor: pointer; }
+
+.archive-snow { position: fixed; inset: 0; z-index: 10; pointer-events: none; overflow: hidden; opacity: .8; }
+@media (prefers-reduced-motion: reduce) { .archive-snow { display: none; } }
