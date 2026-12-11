@@ -1,17 +1,35 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { asset } from '../ChristmasBits';
 
-export default function WeirdVideoBackground() {
+export default function WeirdVideoBackground({ repeated = false }) {
   const videoRef = useRef(null);
+  const visibleRef = useRef(!repeated);
   const [needsPlay, setNeedsPlay] = useState(false);
 
   const play = () => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !visibleRef.current) return;
     video.muted = true;
     const attempt = video.play();
     attempt?.catch(() => setNeedsPlay(true));
   };
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries[0].isIntersecting;
+      visibleRef.current = visible;
+      if (visible) {
+        video.muted = true;
+        video.play()?.catch(() => setNeedsPlay(true));
+      } else {
+        video.pause();
+      }
+    });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
 
   return <div className="hero-window">
     <video
@@ -19,7 +37,7 @@ export default function WeirdVideoBackground() {
       className="hero-film"
       src={asset('/hero-smooth.mp4')}
       poster={asset('/video-poster.jpg')}
-      autoPlay muted loop playsInline preload="auto"
+      autoPlay={!repeated} muted loop playsInline preload={repeated ? 'none' : 'auto'}
       aria-hidden="true"
       onCanPlay={play}
       onPlaying={() => setNeedsPlay(false)}

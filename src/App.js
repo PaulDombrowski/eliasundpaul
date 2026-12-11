@@ -25,6 +25,7 @@ function ArchiveEntry({ edition }) {
       <h2 id={`year-${year}`}>{year}</h2>
       <p className="chapter-title">{title}</p>
     </header>
+    <div className="chapter-window"><WeirdVideoBackground repeated/></div>
     {front && <button className={`chapter-card ${edition.portrait || year === 2025 ? 'is-portrait' : ''} ${paused ? 'is-paused' : ''}`} onClick={() => setPaused(!paused)} aria-pressed={paused} aria-label={`Postkarte ${year}: Drehung ${paused ? 'fortsetzen' : 'anhalten'}`}>
       <span className="chapter-card-inner"><img className="card-front" src={asset(front)} alt={`Postkarte ${year}, Vorderseite`} loading="lazy"/><img className="card-back" src={asset(back)} alt={`Postkarte ${year}, Rückseite`} loading="lazy"/></span>
     </button>}
