@@ -1,6 +1,6 @@
 @font-face { font-family: BeautyAngelique; src: url('./fonts/beauty angelique.ttf'); font-display: swap; }
 @font-face { font-family: Amelina; src: url('./fonts/Amelina Script.ttf'); font-display: swap; }
-:root { --christmas-red: #d77868; --paper: #48252a; }
+:root { --christmas-red: #d77868; --paper: #48252a; --archive-cream: #f3edde; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--christmas-red); color: var(--paper); font: 16px/1.5 Arial, Helvetica, sans-serif; }
@@ -13,7 +13,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .scroll-invitation > span:first-child { font: italic 400 clamp(38px, 5vw, 65px)/1 Georgia, serif; letter-spacing: -.06em; }
 .scroll-arrow { font: 28px/1.4 Arial, sans-serif; animation: scroll-nudge 2.4s ease-in-out infinite; }
 @keyframes scroll-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
-.red-archive { position: relative; z-index: 2; background: rgb(215 120 104 / 84%); color: #351b20; margin-top: 0; padding: 28px clamp(24px, 6vw, 100px) 40px; box-shadow: 0 -12px 45px #4f000018; }
+.red-archive { position: relative; z-index: 2; background: var(--archive-cream); color: #651620; margin-top: 0; padding: 28px clamp(24px, 6vw, 100px) 40px; box-shadow: 0 -12px 45px #4f000018; }
 .archive-masthead { display: flex; justify-content: space-between; gap: 24px; padding: 0 0 28px; border-bottom: 1px solid #48252a4d; font-size: 11px; letter-spacing: .1em; }
 .year-chapter { max-width: 1160px; margin: 0 auto; padding: clamp(72px, 10vw, 150px) 0; border-bottom: 1px solid #48252a4d; text-align: center; }
 .chapter-heading { max-width: 1050px; margin: 0 auto 56px; }
@@ -28,7 +28,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .card-back { transform: rotateY(180deg); }
 .chapter-card.is-paused .chapter-card-inner { animation-play-state: paused; }
 @keyframes card-turn { to { transform: rotateY(360deg); } }
-.chapter-info { max-width: 640px; margin: 0 auto; padding: 20px clamp(16px, 3vw, 28px); text-align: left; background: rgb(243 221 211 / 82%); border: 1px solid #fff4e742; border-radius: 12px; box-shadow: 0 8px 30px #48252a0a; }
+.chapter-info { max-width: 640px; margin: 0 auto; text-align: left; }
 .chapter-tracks { border-top: 1px solid #48252a66; border-bottom: 1px solid #48252a66; }
 .chapter-tracks summary { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 22px 0; cursor: pointer; font-size: clamp(24px, 3vw, 32px); list-style: none; }
 .chapter-tracks summary::-webkit-details-marker { display: none; }
