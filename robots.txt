@@ -1,0 +1,19 @@
+# Ask social and messaging crawlers not to generate link previews.
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: TelegramBot
+User-agent: Twitterbot
+User-agent: WhatsApp
+User-agent: Discordbot
+User-agent: Slackbot
+User-agent: Slack-ImgProxy
+User-agent: LinkedInBot
+User-agent: Pinterestbot
+User-agent: SkypeUriPreview
+User-agent: Viber
+User-agent: Line
+User-agent: Snapchat
+Disallow: /
+
+User-agent: *
+Allow: /
