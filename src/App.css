@@ -63,10 +63,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 
 .hero-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .hero-film { pointer-events: none; }
-.hero-film::-webkit-media-controls,
-.hero-film::-webkit-media-controls-start-playback-button,
-.hero-film::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
-
 .reading-progress { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 20; pointer-events: none; background: #fff1c4; box-shadow: 0 0 12px #fff1c4aa; transform: scaleX(var(--reading-progress, 0)); transform-origin: left; }
 .scroll-reveal { opacity: 0; transform: translateY(55px) scale(.97); transition: opacity .9s ease, transform 1.1s cubic-bezier(.16, 1, .3, 1); }
 .scroll-reveal.is-revealed { opacity: 1; transform: translateY(0) scale(1); }

@@ -4,21 +4,15 @@ import { tracks } from './archiveData';
 
 beforeEach(() => {
   jest.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
-  jest.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
-  jest.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
 });
 afterEach(() => jest.restoreAllMocks());
 
-test('video opens the page with a scroll link to the red archive', () => {
+test('hero animates as an image without requiring media playback permission', () => {
   const { container } = render(<App />);
   expect(screen.getByRole('link', { name: 'Zum Postkartenarchiv scrollen' })).toHaveAttribute('href', '#postcard-archive');
-  const video = container.querySelector('video');
-  expect(video).toHaveAttribute('playsinline');
-  expect(video).toHaveAttribute('autoplay');
-  expect(video.muted).toBe(true);
-  expect(HTMLMediaElement.prototype.play).toHaveBeenCalled();
-  expect(video).toHaveAttribute('loop');
-  expect(video).toHaveAttribute('poster', '/video-poster.jpg');
+  expect(container.querySelector('.hero-film')).toHaveAttribute('src', '/hero-loop.webp');
+  expect(container.querySelector('.hero-film').tagName).toBe('IMG');
+  expect(container.querySelector('video')).toBeNull();
   expect(screen.getByRole('main', { name: 'Unser Weihnachtsarchiv' })).toHaveAttribute('id', 'postcard-archive');
   expect(screen.queryByRole('button', { name: 'Alte Playlists' })).not.toBeInTheDocument();
 });
@@ -64,29 +58,4 @@ test('early years keep tracklists and playlist links without fake artwork', () =
     expect(within(chapter).getByRole('link', { name: `Playlist ${year} auf Spotify öffnen` })).toBeInTheDocument();
     expect(chapter.querySelector('details')).not.toHaveAttribute('open');
   }
-});
-
-test('video retries autoplay when loaded and restored without a click', () => {
-  const { container } = render(<App />);
-  const video = container.querySelector('video');
-  HTMLMediaElement.prototype.play.mockClear();
-  fireEvent.loadedData(video);
-  expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1);
-  fireEvent(window, new Event('pageshow'));
-  expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(2);
-});
-
-test('video retries a rejected autoplay request without user interaction', async () => {
-  jest.useFakeTimers();
-  HTMLMediaElement.prototype.play.mockRejectedValueOnce(new DOMException('Loading interrupted', 'AbortError'));
-  const { unmount } = render(<App />);
-  await Promise.resolve();
-  HTMLMediaElement.prototype.play.mockClear();
-  jest.advanceTimersByTime(750);
-  expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1);
-  unmount();
-  HTMLMediaElement.prototype.play.mockClear();
-  jest.advanceTimersByTime(1500);
-  expect(HTMLMediaElement.prototype.play).not.toHaveBeenCalled();
-  jest.useRealTimers();
 });
