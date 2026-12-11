@@ -19,7 +19,7 @@ export default function ScrollEffects() {
         observer.observe(target);
       }
     });
-    // Restart each visit from the front, then allow two seconds to look at it.
+    // Start each visit from the front and rotate immediately.
     const cards = document.querySelectorAll('.chapter-card');
     const cardObserver = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(entries => {
       entries.forEach(entry => entry.target.classList.toggle('is-visible', entry.isIntersecting));
