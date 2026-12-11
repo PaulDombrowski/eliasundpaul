@@ -48,7 +48,6 @@ export default function App() {
       <a className="scroll-invitation" href="#postcard-archive" aria-label="Zum Postkartenarchiv scrollen"><span>scroll</span><span className="scroll-arrow" aria-hidden="true">↓</span></a>
     </section>
     <main id="postcard-archive" className="red-archive" aria-label="Unser Weihnachtsarchiv">
-      <div className="archive-masthead"><span>Postkarten & Playlists · 2021–2026</span></div>
       {editions.map(edition => <React.Fragment key={edition.year}>
         <ArchiveEntry edition={edition}/>
         {[2026, 2025, 2024].includes(edition.year) && <div className="chapter-window"><WeirdVideoBackground repeated/></div>}
