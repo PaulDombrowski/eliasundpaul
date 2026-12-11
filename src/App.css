@@ -57,8 +57,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .chapter-tracks summary > span > span { transition: none; }
 }
 
-.archive-snow { position: fixed; inset: 0; z-index: 10; pointer-events: none; overflow: hidden; opacity: .8; }
-@media (prefers-reduced-motion: reduce) { .archive-snow { display: none; } }
 
 
 .hero-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }

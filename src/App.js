@@ -4,7 +4,6 @@ import { tracks } from './archiveData';
 import './App.css';
 import WeirdVideoBackground from './components/WeirdVideoBackground';
 import { currentPlaylist } from './currentPlaylist';
-import SnowEffect from './components/background';
 import ScrollEffects from './components/ScrollEffects';
 
 const editions = [
@@ -41,7 +40,6 @@ function ArchiveEntry({ edition }) {
 
 export default function App() {
   return <div className="christmas-film-page">
-    <SnowEffect/>
     <ScrollEffects/>
     <section className="film-hero" id="top" aria-label="Weihnachtsvideo">
       <WeirdVideoBackground/>
