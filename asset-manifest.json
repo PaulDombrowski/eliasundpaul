@@ -1,16 +1,16 @@
 {
   "files": {
-    "main.css": "/static/css/main.a8c0e4e4.css",
+    "main.css": "/static/css/main.8d10a1a7.css",
     "main.js": "/static/js/main.213edc82.js",
     "static/js/787.0d43d4e8.chunk.js": "/static/js/787.0d43d4e8.chunk.js",
     "static/media/beauty angelique.ttf": "/static/media/beauty angelique.24fa4934eab7921e75b8.ttf",
     "index.html": "/index.html",
-    "main.a8c0e4e4.css.map": "/static/css/main.a8c0e4e4.css.map",
+    "main.8d10a1a7.css.map": "/static/css/main.8d10a1a7.css.map",
     "main.213edc82.js.map": "/static/js/main.213edc82.js.map",
     "787.0d43d4e8.chunk.js.map": "/static/js/787.0d43d4e8.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.a8c0e4e4.css",
+    "static/css/main.8d10a1a7.css",
     "static/js/main.213edc82.js"
   ]
 }
