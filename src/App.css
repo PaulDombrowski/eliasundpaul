@@ -28,7 +28,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .chapter-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; backface-visibility: hidden; -webkit-backface-visibility: hidden; filter: drop-shadow(0 16px 24px #59051555); }
 .card-back { transform: rotateY(180deg); }
 .chapter-card.is-paused .chapter-card-inner { animation-play-state: paused; }
-@keyframes card-turn { to { transform: rotateY(360deg); } }
+@keyframes card-turn { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
 .chapter-info { max-width: 640px; margin: 0 auto; text-align: left; }
 .chapter-tracks { border-top: 1px solid #48252a66; border-bottom: 1px solid #48252a66; }
 .chapter-tracks summary { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 22px 0; cursor: pointer; font-size: clamp(24px, 3vw, 32px); list-style: none; }
@@ -54,7 +54,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .scroll-arrow, .chapter-card.is-visible .chapter-card-inner { animation: none; }
+  .scroll-arrow { animation: none; }
   .chapter-tracks summary > span > span { transition: none; }
 }
 
