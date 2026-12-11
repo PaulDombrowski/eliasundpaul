@@ -90,3 +90,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .hero-window { width: auto; height: min(78svh, 780px); max-width: 100%; }
   .scroll-invitation > span:first-child { font-size: 42px; }
 }
+
+.hero-window-snow { position: absolute; top: 2.5%; left: 5.5%; width: 89%; height: 2.2%; pointer-events: none; background: linear-gradient(#fffefa, #e8edf0); border-radius: 48% 60% 24% 20% / 80% 90% 30% 25%; box-shadow: 0 2px 3px #48252a24; }
+.hero-window-snow::before, .hero-window-snow::after { content: ''; position: absolute; background: #fffefa; border-radius: 50% 70% 20% 20%; }
+.hero-window-snow::before { left: 2%; bottom: 30%; width: 42%; height: 125%; transform: rotate(-2deg); }
+.hero-window-snow::after { right: 7%; bottom: 25%; width: 36%; height: 85%; transform: rotate(3deg); }

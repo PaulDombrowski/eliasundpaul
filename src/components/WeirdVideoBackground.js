@@ -25,6 +25,7 @@ export default function WeirdVideoBackground() {
       onPlaying={() => setNeedsPlay(false)}
     />
     <img className="hero-window-frame" src={asset('/hero-window-frame.png')} alt="" aria-hidden="true"/>
+    <span className="hero-window-snow" aria-hidden="true"/>
     {needsPlay && <button className="hero-play" onClick={play}>Video starten ▷</button>}
   </div>;
 }

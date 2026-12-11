@@ -14,5 +14,5 @@ export default function SnowEffect() {
       document.removeEventListener('visibilitychange', update);
     };
   }, []);
-  return <div className="archive-snow" aria-hidden="true">{enabled && <Snowfall color="#fffaf3" snowflakeCount={150}/>}</div>;
+  return <div className="archive-snow" aria-hidden="true">{enabled && <Snowfall color="#fffaf3" snowflakeCount={150} wind={[1.5, 3.5]} speed={[0.6, 1.4]}/>}</div>;
 }
