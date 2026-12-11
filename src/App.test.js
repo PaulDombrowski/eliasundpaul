@@ -7,12 +7,15 @@ beforeEach(() => {
 });
 afterEach(() => jest.restoreAllMocks());
 
-test('hero animates as an image without requiring media playback permission', () => {
+test('hero uses a muted inline video loop', () => {
   const { container } = render(<App />);
   expect(screen.getByRole('link', { name: 'Zum Postkartenarchiv scrollen' })).toHaveAttribute('href', '#postcard-archive');
-  expect(container.querySelector('.hero-film')).toHaveAttribute('src', '/hero-loop.webp');
-  expect(container.querySelector('.hero-film').tagName).toBe('IMG');
-  expect(container.querySelector('video')).toBeNull();
+  expect(container.querySelector('.hero-film')).toHaveAttribute('src', '/hero-smooth.mp4');
+  expect(container.querySelector('.hero-film').tagName).toBe('VIDEO');
+  expect(container.querySelector('video')).toHaveAttribute('autoplay');
+  expect(container.querySelector('video')).toHaveAttribute('playsinline');
+  expect(container.querySelector('video').muted).toBe(true);
+  expect(container.querySelector('video')).toHaveAttribute('loop');
   expect(screen.getByRole('main', { name: 'Unser Weihnachtsarchiv' })).toHaveAttribute('id', 'postcard-archive');
   expect(screen.queryByRole('button', { name: 'Alte Playlists' })).not.toBeInTheDocument();
 });

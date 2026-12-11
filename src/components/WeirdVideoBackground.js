@@ -1,9 +1,29 @@
+import { useRef, useState } from 'react';
 import { asset } from '../ChristmasBits';
 
-// An animated image needs no media playback permission, even on a first visit.
 export default function WeirdVideoBackground() {
+  const videoRef = useRef(null);
+  const [needsPlay, setNeedsPlay] = useState(false);
+
+  const play = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    const attempt = video.play();
+    attempt?.catch(() => setNeedsPlay(true));
+  };
+
   return <>
-    <img className="hero-poster" src={asset('/video-poster.jpg')} alt="" aria-hidden="true"/>
-    <img className="hero-film" src={asset('/hero-loop.webp')} alt="" aria-hidden="true" fetchpriority="high" loading="eager"/>
+    <video
+      ref={videoRef}
+      className="hero-film"
+      src={asset('/hero-smooth.mp4')}
+      poster={asset('/video-poster.jpg')}
+      autoPlay muted loop playsInline preload="auto"
+      aria-hidden="true"
+      onCanPlay={play}
+      onPlaying={() => setNeedsPlay(false)}
+    />
+    {needsPlay && <button className="hero-play" onClick={play}>Video starten ▷</button>}
   </>;
 }
