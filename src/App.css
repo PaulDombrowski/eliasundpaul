@@ -21,7 +21,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .chapter-title { max-width: 24ch; margin: 0 auto; font: 400 clamp(44px, 6vw, 86px)/1.3 BeautyAngelique, Georgia, serif; letter-spacing: .01em; text-wrap: balance; overflow-wrap: break-word; }
 .chapter-card { display: block; width: min(100%, 520px); margin: 0 auto 65px; padding: 0; border: 0; background: none; color: inherit; perspective: 1800px; cursor: pointer; }
 .chapter-card.is-portrait { width: min(75%, 330px); }
-.chapter-card-inner { display: block; position: relative; width: 100%; aspect-ratio: 3/2; transform-style: preserve-3d; animation: card-turn 28s linear infinite; }
+.chapter-card-inner { display: block; position: relative; width: 100%; aspect-ratio: 3/2; transform-style: preserve-3d; transform: rotateY(0deg); }
+.chapter-card.is-visible .chapter-card-inner { animation: card-turn 28s linear 2s infinite backwards; }
 .is-portrait .chapter-card-inner { aspect-ratio: 2/3; }
 .year-chapter:first-of-type .is-portrait .chapter-card-inner { aspect-ratio: 1550/2185; }
 .chapter-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; backface-visibility: hidden; -webkit-backface-visibility: hidden; filter: drop-shadow(0 16px 24px #59051555); }
@@ -53,7 +54,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .scroll-arrow, .chapter-card-inner { animation: none; }
+  .scroll-arrow, .chapter-card.is-visible .chapter-card-inner { animation: none; }
   .chapter-tracks summary > span > span { transition: none; }
 }
 

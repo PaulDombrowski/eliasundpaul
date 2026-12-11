@@ -19,6 +19,15 @@ export default function ScrollEffects() {
         observer.observe(target);
       }
     });
+    // Restart each visit from the front, then allow two seconds to look at it.
+    const cards = document.querySelectorAll('.chapter-card');
+    const cardObserver = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.target.classList.toggle('is-visible', entry.isIntersecting));
+    }, { threshold: 0 });
+    cards.forEach(card => {
+      if (cardObserver) cardObserver.observe(card);
+      else card.classList.add('is-visible');
+    });
     let frame;
     const update = () => {
       frame = null;
@@ -34,6 +43,8 @@ export default function ScrollEffects() {
     update();
     return () => {
       observer?.disconnect();
+      cardObserver?.disconnect();
+      cards.forEach(card => card.classList.remove('is-visible'));
       targets.forEach(target => target.classList.remove('scroll-reveal', 'is-revealed'));
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
