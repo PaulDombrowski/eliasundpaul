@@ -1,3 +1,32 @@
+const lines2026 = [
+  "Green Bird – Gabriela Robin",
+  "What the World Needs Now (Is Love) – Dionne Warwick",
+  "Worm With – Carebender",
+  "Puddle – Murex",
+  "Ta Min Hand – Klara Lewis",
+  "Hope Spiral – Ben Nobuto, Ben Goldscheider, Brother Tree Sound",
+  "One Or – Carebender",
+  "Cherry Blue – Oneohtrix Point Never",
+  "Outro – Evelyn Plaschg",
+  "Love in Lungs – Ouri",
+  "Guitar Song - Demo – Frou Frou, Imogen Heap, Guy Sigsworth",
+  "Start Again – Keeley Forsyth",
+  "Two-Minds – Sheep, Dog & Wolf",
+  "The Wings Of The Fly – Ralph Heidel, Finn Ronsdorf",
+  "Prelude – Ben Vince",
+  "White Picket Fence – Koreless",
+  "Mind Loaded (feat. Caroline Polachek, Lorde & Mustafa) – Blood Orange, Caroline Polachek, Lorde, Mustafa",
+  "continue? [Y/n] – jt",
+  "Together Again – Janet Jackson",
+  "whatareyouthinking – Rat Section",
+  "As meigas – Marina Herlop",
+  "The Light – Cate Le Bon, Group Listening",
+  "Overchord – Actress",
+  "Flötenmelodie – Evelyn Plaschg",
+  "The Ketchup Song (Aserejé) - Spanglish Version – Las Ketchup",
+  "Vela Pulsar (Ave Maria by Bach/Gounod) – Lambs and Fish"
+];
+
 const lines2025 = [
     'Onos – Travis Lake',
     'Your absence, like rain, opens the light, infinite – Duncan Bellamy, BZDB, MA.MOYO',
@@ -155,5 +184,5 @@ const lines2021 = [
     'Rival Consoles - I Like',
     'Steve Hauschildt - Time We Have',
   ];
-export const tracks = {2025:lines2025,2024:lines2024,2023:lines2023,2022:lines2022,2021:lines2021};
+export const tracks = {2026:lines2026,2025:lines2025,2024:lines2024,2023:lines2023,2022:lines2022,2021:lines2021};
 export const archiveImages = ["/archive/2023/25bbbc85-6eac-44c6-99fa-a5283ef05921-PhotoRoom.png-PhotoRoom.png", "/archive/2023/33a4a439-adba-487d-98bc-1d1636e8399e-PhotoRoom.png-PhotoRoom.png", "/archive/2023/3e638373-3f9b-4850-b7b0-fbf386fe6a78-PhotoRoom.png-PhotoRoom.png", "/archive/2023/57ed22c3-ffaa-4bc5-8cc0-74acae461f5b-PhotoRoom.png-PhotoRoom.png", "/archive/2023/67ecdf3a-20dc-45f9-a93c-b445d132864b-PhotoRoom.png-PhotoRoom.png", "/archive/2023/Sb_P957uMJH8Mkxwgv8t1-transformed.png", "/archive/2023/ada3378a-27c2-4283-a04e-7fd9e0cad847-PhotoRoom.png-PhotoRoom.png", "/archive/2023/background.png", "/archive/2023/ed8f4e15-d9ea-4cd7-ab1d-5d10de79d260-PhotoRoom.png-PhotoRoom.png", "/archive/2023/enlarge_download.png", "/archive/2023/f3c7c83b-c8cd-414a-b4cd-4352c2fe61de-PhotoRoom.png-PhotoRoom.png", "/archive/2024/1.png", "/archive/2024/2.png", "/archive/2024/3.png", "/archive/2024/4.png", "/archive/2024/6.png", "/archive/2024/12.png", "/archive/2024/33a4a439-adba-487d-98bc-1d1636e8399e-PhotoRoom.png-PhotoRoom.png", "/archive/2024/5.webp", "/archive/2024/67ecdf3a-20dc-45f9-a93c-b445d132864b-PhotoRoom.png-PhotoRoom.png", "/archive/2024/7.png", "/archive/2024/8.png", "/archive/2024/Sb_P957uMJH8Mkxwgv8t1-transformed1.png", "/archive/2024/ada3378a-27c2-4283-a04e-7fd9e0cad847-PhotoRoom.png-PhotoRoom.png", "/archive/2024/alt.png", "/archive/2024/alt2.png", "/archive/2024/background.png", "/archive/2024/c96c17a3-e748-4acf-9f1d-b54827c2d09b.webp", "/archive/2024/e97b0cf0-3e0b-4072-a6df-0f663c4a1e69.webp", "/archive/2024/ed8f4e15-d9ea-4cd7-ab1d-5d10de79d260-PhotoRoom.png-PhotoRoom.png", "/archive/2024/enlarge_download.png", "/archive/2024/enlarge_download2.png", "/archive/2024/f3c7c83b-c8cd-414a-b4cd-4352c2fe61de-PhotoRoom.png-PhotoRoom.png", "/archive/2024/Sb_P957uMJH8Mkxwgv8t1-transformed.png"];

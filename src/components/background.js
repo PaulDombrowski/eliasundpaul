@@ -1,16 +1,18 @@
-// SnowEffect.js
-import React from 'react';
+import { useEffect, useState } from 'react';
 import Snowfall from 'react-snowfall';
 
-import '../App.css'; // Stelle sicher, dass du deine CSS-Datei importierst
-
-const SnowEffect = () => {
-  return (
-    <div className="snow-container">
-    <Snowfall/>
-      {/* Weitere Inhalte */}
-    </div>
-  );
-};
-
-export default SnowEffect;
+// The same canvas snowfall used by the earlier Christmas website.
+export default function SnowEffect() {
+  const [enabled, setEnabled] = useState(() => !document.hidden && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => {
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    const update = () => setEnabled(!document.hidden && !reduced?.matches);
+    reduced?.addEventListener('change', update);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      reduced?.removeEventListener('change', update);
+      document.removeEventListener('visibilitychange', update);
+    };
+  }, []);
+  return <div className="archive-snow" aria-hidden="true">{enabled && <Snowfall color="#fffaf3" snowflakeCount={150}/>}</div>;
+}

@@ -1,9 +1,69 @@
-body{margin:0;font-family:Arial,sans-serif;color:#111;background:#fff}*{box-sizing:border-box}.archive{max-width:900px;margin:32px auto;padding:0 16px}.archive h1{font-size:24px;font-weight:400;margin:0 0 40px}.archive-entry{margin-bottom:56px}.archive-entry h2{font-size:20px;margin:0 0 12px}.postcard{display:block;width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;perspective:1600px;font:inherit;color:inherit}.postcard-inner{display:grid;transform-style:preserve-3d;animation:spinCard 12s linear infinite;position:relative}.postcard img{grid-area:1/1;display:block;width:100%;height:100%;max-height:650px;object-fit:contain;backface-visibility:hidden;-webkit-backface-visibility:hidden}.postcard-back{transform:rotateY(180deg)}.archive-details{margin-top:24px}.archive-details h3{font-size:18px;font-weight:400;line-height:1.4}.track-list{margin:20px 0 32px}.track-list summary{cursor:pointer}.track-list li{line-height:1.6}.archive-window-heading{margin-top:28px;margin-bottom:16px}.archive-window-heading h3{margin-bottom:8px}.archive-window{display:block;width:100%;height:75vh;min-height:400px;border:1px solid #999}a{color:#0645ad}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #0645ad;outline-offset:5px}@media(prefers-reduced-motion:reduce){.postcard-inner{animation:none}}
+@font-face { font-family: BeautyAngelique; src: url('./fonts/beauty angelique.ttf'); font-display: swap; }
+@font-face { font-family: Amelina; src: url('./fonts/Amelina Script.ttf'); font-display: swap; }
+:root { --christmas-red: #d77868; --paper: #48252a; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--christmas-red); color: var(--paper); font: 16px/1.5 Arial, Helvetica, sans-serif; }
+button, a, summary { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-underline-offset: 5px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 8px; }
+.film-hero { position: sticky; top: 0; height: 100svh; min-height: 360px; overflow: hidden; background: #d7ae84; }
+.hero-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.scroll-invitation { position: absolute; z-index: 1; bottom: max(28px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 5px; color: #fff7ed; text-decoration: none; text-shadow: 0 2px 16px #281204b3; }
+.scroll-invitation > span:first-child { font: italic 400 clamp(38px, 5vw, 65px)/1 Georgia, serif; letter-spacing: -.06em; }
+.scroll-arrow { font: 28px/1.4 Arial, sans-serif; animation: scroll-nudge 2.4s ease-in-out infinite; }
+@keyframes scroll-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+.red-archive { position: relative; z-index: 2; background: var(--christmas-red); margin-top: 0; padding: 28px clamp(24px, 6vw, 100px) 40px; box-shadow: 0 -12px 45px #4f000018; }
+.archive-masthead { display: flex; justify-content: space-between; gap: 24px; padding: 0 0 28px; border-bottom: 1px solid #48252a4d; font-size: 11px; letter-spacing: .1em; }
+.year-chapter { max-width: 1160px; margin: 0 auto; padding: clamp(72px, 10vw, 150px) 0; border-bottom: 1px solid #48252a4d; text-align: center; }
+.chapter-heading { max-width: 1050px; margin: 0 auto 56px; }
+.chapter-heading h2 { margin: 0 0 24px; font: 400 clamp(92px, 14vw, 190px)/.85 Georgia, serif; letter-spacing: -.085em; }
+.chapter-title { max-width: 24ch; margin: 0 auto; font: 400 clamp(44px, 6vw, 86px)/1.3 BeautyAngelique, Georgia, serif; letter-spacing: .01em; text-wrap: balance; overflow-wrap: break-word; }
+.chapter-card { display: block; width: min(100%, 520px); margin: 0 auto 65px; padding: 0; border: 0; background: none; color: inherit; perspective: 1800px; cursor: pointer; }
+.chapter-card.is-portrait { width: min(75%, 330px); }
+.chapter-card-inner { display: block; position: relative; width: 100%; aspect-ratio: 3/2; transform-style: preserve-3d; animation: card-turn 28s linear infinite; }
+.is-portrait .chapter-card-inner { aspect-ratio: 2/3; }
+.year-chapter:first-of-type .is-portrait .chapter-card-inner { aspect-ratio: 1550/2185; }
+.chapter-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; backface-visibility: hidden; -webkit-backface-visibility: hidden; filter: drop-shadow(0 16px 24px #59051555); }
+.card-back { transform: rotateY(180deg); }
+.chapter-card.is-paused .chapter-card-inner { animation-play-state: paused; }
+@keyframes card-turn { to { transform: rotateY(360deg); } }
+.chapter-info { max-width: 640px; margin: 0 auto; text-align: left; }
+.chapter-tracks { border-top: 1px solid #48252a66; border-bottom: 1px solid #48252a66; }
+.chapter-tracks summary { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 22px 0; cursor: pointer; font-size: clamp(24px, 3vw, 32px); list-style: none; }
+.chapter-tracks summary::-webkit-details-marker { display: none; }
+.chapter-tracks summary > span { font-size: 14px; letter-spacing: .05em; }
+.chapter-tracks summary > span > span { display: inline-block; margin-left: 12px; transition: transform .3s ease; }
+.chapter-tracks[open] summary > span > span { transform: rotate(90deg); }
+.chapter-tracks ol { margin: 0; padding: 8px 0 28px 30px; }
+.chapter-tracks li { padding: 10px 0 10px 10px; font-size: 18px; line-height: 1.6; border-bottom: 1px solid #48252a1a; overflow-wrap: anywhere; }
+.chapter-tracks li::marker { color: #48252a80; font-size: 14px; }
+.chapter-links { display: flex; flex-wrap: wrap; gap: 20px 36px; padding-top: 30px; }
+.chapter-links a { font-size: clamp(22px, 2.5vw, 28px); text-decoration: none; border-bottom: 1px solid #48252a66; padding: 8px 0; }
+.chapter-links a span { margin-left: 12px; }
+.chapter-links a:hover { border-color: currentColor; }
+.chapter-note { margin: 0; font-size: 16px; opacity: .7; }
+.archive-footer { padding: 65px 0 18px; text-align: center; }
+.archive-footer p { margin: 0 0 24px; font: 400 clamp(60px, 9vw, 110px)/1 Amelina, Georgia, serif; }
+.archive-footer a { font-size: 11px; text-decoration: none; }
+@media (max-width: 600px) {
+  .archive-masthead { font-size: 9px; letter-spacing: .04em; }
+  .chapter-heading { margin-bottom: 36px; }
+  .chapter-card { margin-bottom: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scroll-arrow, .chapter-card-inner { animation: none; }
+  .chapter-tracks summary > span > span { transition: none; }
+}
 
-.postcard:has(.postcard-inner){width:min(85vw,520px);margin:0 auto}.postcard-portrait:has(.postcard-inner){width:min(75vw,400px)}.postcard-inner{aspect-ratio:3/2}.postcard-portrait .postcard-inner{aspect-ratio:2/3}.postcard img{position:absolute;inset:0;object-fit:cover}@keyframes spinCard{0%{transform:rotateY(0deg)}50%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.archive-snow { position: fixed; inset: 0; z-index: 10; pointer-events: none; overflow: hidden; opacity: .8; }
+@media (prefers-reduced-motion: reduce) { .archive-snow { display: none; } }
 
-.playlist-name{margin:0 0 20px;font-size:16px;line-height:1.5}
 
-.website-link{position:relative;display:inline-block;margin:0 0 16px}.website-preview{position:absolute;top:calc(100% + 10px);left:0;z-index:10;width:min(420px,calc(100vw - 48px));height:280px;overflow:hidden;border:1px solid #999;background:white;box-shadow:0 4px 16px #0002;pointer-events:none}.website-preview iframe{display:block;width:1000px;height:667px;border:0;transform:scale(.42);transform-origin:top left;pointer-events:none}@media(max-width:480px){.website-preview{width:280px;height:187px}.website-preview iframe{transform:scale(.28)}}
-
-.postcard img{border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.hero-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.hero-film { opacity: 0; pointer-events: none; }
+.hero-film.is-playing { opacity: 1; }
+.hero-film::-webkit-media-controls,
+.hero-film::-webkit-media-controls-start-playback-button,
+.hero-film::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
