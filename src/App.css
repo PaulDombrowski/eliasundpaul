@@ -44,7 +44,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .chapter-links a:hover { border-color: currentColor; }
 .chapter-note { margin: 0; font-size: 16px; opacity: .7; }
 .archive-footer { padding: 65px 0 18px; text-align: center; }
-.archive-footer p { margin: 0 0 24px; font: 400 clamp(36px, 6vw, 64px)/1.2 Georgia, serif; }
 .archive-footer a { font-size: 11px; text-decoration: none; }
 @media (max-width: 600px) {
   .archive-masthead { font-size: 9px; letter-spacing: .04em; }

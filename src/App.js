@@ -50,7 +50,7 @@ export default function App() {
     <main id="postcard-archive" className="red-archive" aria-label="Unser Weihnachtsarchiv">
       <div className="archive-masthead"><span>Postkarten & Playlists · 2021–2026</span></div>
       {editions.map(edition => <ArchiveEntry key={edition.year} edition={edition}/>)}
-      <footer className="archive-footer"><p>Frohes Fest.</p><a href="#top">Zurück nach oben ↑</a></footer>
+      <footer className="archive-footer"><a href="#top">Zurück nach oben ↑</a></footer>
     </main>
   </div>;
 }
