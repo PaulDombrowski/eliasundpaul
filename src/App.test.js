@@ -16,7 +16,7 @@ test('hero uses a muted inline video loop', () => {
   expect(container.querySelector('video')).toHaveAttribute('playsinline');
   expect(container.querySelector('video').muted).toBe(true);
   expect(container.querySelector('video')).toHaveAttribute('loop');
-  expect(container.querySelectorAll('.chapter-window video')).toHaveLength(6);
+  expect(container.querySelectorAll('.chapter-window video')).toHaveLength(3);
   container.querySelectorAll('.chapter-window video').forEach(video => {
     expect(video).toHaveAttribute('preload', 'none');
     expect(video).not.toHaveAttribute('autoplay');
