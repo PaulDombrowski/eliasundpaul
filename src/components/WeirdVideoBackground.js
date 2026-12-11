@@ -13,7 +13,7 @@ export default function WeirdVideoBackground() {
     attempt?.catch(() => setNeedsPlay(true));
   };
 
-  return <>
+  return <div className="hero-window">
     <video
       ref={videoRef}
       className="hero-film"
@@ -24,6 +24,7 @@ export default function WeirdVideoBackground() {
       onCanPlay={play}
       onPlaying={() => setNeedsPlay(false)}
     />
+    <img className="hero-window-frame" src={asset('/hero-window-frame.png')} alt="" aria-hidden="true"/>
     {needsPlay && <button className="hero-play" onClick={play}>Video starten ▷</button>}
-  </>;
+  </div>;
 }
