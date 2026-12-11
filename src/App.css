@@ -62,8 +62,28 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 
 
 .hero-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-.hero-film { opacity: 0; pointer-events: none; }
-.hero-film.is-playing { opacity: 1; }
+.hero-film { pointer-events: none; }
 .hero-film::-webkit-media-controls,
 .hero-film::-webkit-media-controls-start-playback-button,
 .hero-film::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
+
+.reading-progress { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 20; pointer-events: none; background: #fff1c4; box-shadow: 0 0 12px #fff1c4aa; transform: scaleX(var(--reading-progress, 0)); transform-origin: left; }
+.scroll-reveal { opacity: 0; transform: translateY(55px) scale(.97); transition: opacity .9s ease, transform 1.1s cubic-bezier(.16, 1, .3, 1); }
+.scroll-reveal.is-revealed { opacity: 1; transform: translateY(0) scale(1); }
+.chapter-card.scroll-reveal { transition-delay: .12s; }
+.chapter-info.scroll-reveal { transition-delay: .18s; }
+.chapter-heading { position: relative; }
+.chapter-heading::before, .chapter-heading::after { content: '✦'; position: absolute; top: 12%; color: #fff1c4; font-size: clamp(24px, 4vw, 55px); pointer-events: none; opacity: .8; }
+.chapter-heading::before { left: 5%; }
+.chapter-heading::after { right: 5%; top: 35%; font-size: clamp(16px, 3vw, 36px); }
+.is-revealed.chapter-heading::before { animation: star-arrive 1.4s ease both, star-glow 4s 1.4s ease-in-out infinite; }
+.is-revealed.chapter-heading::after { animation: star-arrive 1.7s .15s ease both, star-glow 5s 1.85s ease-in-out infinite; }
+@keyframes star-arrive { from { opacity: 0; transform: scale(0) rotate(-100deg); } to { opacity: .8; transform: scale(1) rotate(0); } }
+@keyframes star-glow { 50% { opacity: .3; transform: scale(.7) rotate(25deg); } }
+.chapter-links a span { display: inline-block; transition: transform .25s ease; }
+.chapter-links a:hover span { transform: translate(4px, -4px); }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal { opacity: 1; transform: none; transition: none; }
+  .is-revealed.chapter-heading::before, .is-revealed.chapter-heading::after { animation: none; }
+  .chapter-links a span { transition: none; }
+}

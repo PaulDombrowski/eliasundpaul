@@ -5,6 +5,7 @@ import './App.css';
 import WeirdVideoBackground from './components/WeirdVideoBackground';
 import { currentPlaylist } from './currentPlaylist';
 import SnowEffect from './components/background';
+import ScrollEffects from './components/ScrollEffects';
 
 const editions = [
   { year: 2026, title: currentPlaylist.title, front: '/9.png', back: '/10.png', portrait: true, current: true, id: currentPlaylist.spotify ? currentPlaylist.spotify.split('/playlist/')[1]?.split('?')[0] : undefined },
@@ -41,6 +42,7 @@ function ArchiveEntry({ edition }) {
 export default function App() {
   return <div className="christmas-film-page">
     <SnowEffect/>
+    <ScrollEffects/>
     <section className="film-hero" id="top" aria-label="Weihnachtsvideo">
       <WeirdVideoBackground/>
       <a className="scroll-invitation" href="#postcard-archive" aria-label="Zum Postkartenarchiv scrollen"><span>scroll</span><span className="scroll-arrow" aria-hidden="true">↓</span></a>
