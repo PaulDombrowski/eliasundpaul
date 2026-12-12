@@ -31,6 +31,8 @@ test('loader waits for the entry video, then reveals the page', async () => {
   for (let i = 0; i < 6; i++) await Promise.resolve();
   expect(document.getElementById('site-loader')).toBeNull();
   expect(document.documentElement).not.toHaveClass('is-loading');
+  document.querySelector('video').dispatchEvent(new Event('canplay'));
+  expect(document.getElementById('site-loader')).toBeNull();
 });
 
 test('a stalled video cannot keep the page locked indefinitely', () => {

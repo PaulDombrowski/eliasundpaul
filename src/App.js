@@ -9,8 +9,8 @@ import SnowEffect from './components/background';
 
 const windowVideos = {
   2026: { src: '/window-2.mp4', poster: '/window-2-poster.jpg' },
-  2025: { src: '/window-3.mp4', poster: '/window-3-poster.jpg' },
-  2024: { src: '/window-4.mp4', poster: '/window-4-poster.jpg' },
+  2025: { src: '/window-4.mp4', poster: '/window-4-poster.jpg' },
+  2024: { src: '/window-3.mp4', poster: '/window-3-poster.jpg' },
 };
 
 const editions = [

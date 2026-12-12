@@ -18,8 +18,8 @@ test('hero uses a muted inline video loop', () => {
   expect(container.querySelector('video')).toHaveAttribute('loop');
   expect(container.querySelectorAll('.chapter-window video')).toHaveLength(3);
   container.querySelectorAll('.chapter-window video').forEach((video, index) => {
-    expect(video).toHaveAttribute('src', `/window-${index + 2}.mp4`);
-    expect(video).toHaveAttribute('poster', `/window-${index + 2}-poster.jpg`);
+    expect(video).toHaveAttribute('src', `/window-${[2, 4, 3][index]}.mp4`);
+    expect(video).toHaveAttribute('poster', `/window-${[2, 4, 3][index]}-poster.jpg`);
     expect(video).toHaveAttribute('preload', 'none');
     expect(video).not.toHaveAttribute('autoplay');
   });
