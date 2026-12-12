@@ -7,6 +7,7 @@ import { currentPlaylist } from './currentPlaylist';
 import ScrollEffects from './components/ScrollEffects';
 import SnowEffect from './components/background';
 import ArrowIcon from './components/ArrowIcon';
+import BackgroundMusic from './components/BackgroundMusic';
 
 const windowVideos = {
   2026: { src: '/window-2.mp4', poster: '/window-2-poster.jpg' },
@@ -49,6 +50,7 @@ function ArchiveEntry({ edition }) {
 export default function App() {
   return <div className="christmas-film-page">
     <SnowEffect/>
+    <BackgroundMusic/>
     <ScrollEffects/>
     <section className="film-hero" id="top" aria-label="Weihnachtsvideo">
       <WeirdVideoBackground/>
