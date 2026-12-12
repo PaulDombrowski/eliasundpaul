@@ -44,6 +44,8 @@ export default function WeirdVideoBackground({ repeated = false, src = '/hero-sm
     />
     <img className="hero-window-frame" src={asset('/hero-window-frame.png')} alt="" aria-hidden="true"/>
     <span className="hero-window-snow" aria-hidden="true"/>
-    {needsPlay && <button className="hero-play" onClick={play}>Video starten ▷</button>}
+    {needsPlay && <button className="hero-play" onClick={play} aria-label="Video starten">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M12 8.5v15l12-7.5Z" fill="currentColor"/></svg>
+    </button>}
   </div>;
 }

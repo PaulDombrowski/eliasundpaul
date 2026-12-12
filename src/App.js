@@ -6,6 +6,7 @@ import WeirdVideoBackground from './components/WeirdVideoBackground';
 import { currentPlaylist } from './currentPlaylist';
 import ScrollEffects from './components/ScrollEffects';
 import SnowEffect from './components/background';
+import ArrowIcon from './components/ArrowIcon';
 
 const windowVideos = {
   2026: { src: '/window-2.mp4', poster: '/window-2-poster.jpg' },
@@ -35,11 +36,11 @@ function ArchiveEntry({ edition }) {
       <span className="chapter-card-inner"><img className="card-front" src={asset(front)} alt={`Postkarte ${year}, Vorderseite`} loading="lazy"/><img className="card-back" src={asset(back)} alt={`Postkarte ${year}, Rückseite`} loading="lazy"/></span>
     </button>}
     <div className="chapter-info">
-      {songs ? <details className="chapter-tracks"><summary>Trackliste <span>{songs.length} Songs <span aria-hidden="true">↗</span></span></summary><ol>{songs.map((song, index) => <li key={`${index}-${song}`}>{song}</li>)}</ol></details> : <p className="chapter-note">Die Trackliste für {year} folgt.</p>}
+      {songs ? <details className="chapter-tracks"><summary>Trackliste <span>{songs.length} Songs <span aria-hidden="true"><ArrowIcon/></span></span></summary><ol>{songs.map((song, index) => <li key={`${index}-${song}`}>{song}</li>)}</ol></details> : <p className="chapter-note">Die Trackliste für {year} folgt.</p>}
       <div className="chapter-links">
-        {id ? <a href={`https://open.spotify.com/playlist/${id}`} target="_blank" rel="noreferrer" aria-label={`Playlist ${year} auf Spotify öffnen`}>Spotify <span aria-hidden="true">↗</span></a> : <span className="chapter-note">Playlist-Link folgt</span>}
-        {edition.current && currentPlaylist.tidal && <a href={currentPlaylist.tidal} target="_blank" rel="noreferrer">Tidal <span aria-hidden="true">↗</span></a>}
-        {!edition.current && front && <a href={`/history/${year}/index.html`} target="_blank" rel="noreferrer">Website {year} <span aria-hidden="true">↗</span></a>}
+        {id ? <a href={`https://open.spotify.com/playlist/${id}`} target="_blank" rel="noreferrer" aria-label={`Playlist ${year} auf Spotify öffnen`}>Spotify <span aria-hidden="true"><ArrowIcon/></span></a> : <span className="chapter-note">Playlist-Link folgt</span>}
+        {edition.current && currentPlaylist.tidal && <a href={currentPlaylist.tidal} target="_blank" rel="noreferrer">Tidal <span aria-hidden="true"><ArrowIcon/></span></a>}
+        {!edition.current && front && <a href={`/history/${year}/index.html`} target="_blank" rel="noreferrer">Website {year} <span aria-hidden="true"><ArrowIcon/></span></a>}
       </div>
     </div>
   </section>;
@@ -51,14 +52,14 @@ export default function App() {
     <ScrollEffects/>
     <section className="film-hero" id="top" aria-label="Weihnachtsvideo">
       <WeirdVideoBackground/>
-      <a className="scroll-invitation" href="#postcard-archive" aria-label="Zum Postkartenarchiv scrollen"><span>scroll</span><span className="scroll-arrow" aria-hidden="true">↓</span></a>
+      <a className="scroll-invitation" href="#postcard-archive" aria-label="Zum Postkartenarchiv scrollen"><span>scroll</span><span className="scroll-arrow" aria-hidden="true"><ArrowIcon direction="down"/></span></a>
     </section>
     <main id="postcard-archive" className="red-archive" aria-label="Unser Weihnachtsarchiv">
       {editions.map(edition => <React.Fragment key={edition.year}>
         <ArchiveEntry edition={edition}/>
         {windowVideos[edition.year] && <div className="chapter-window"><WeirdVideoBackground repeated {...windowVideos[edition.year]}/></div>}
       </React.Fragment>)}
-      <footer className="archive-footer"><a href="#top">Zurück nach oben ↑</a></footer>
+      <footer className="archive-footer"><a href="#top">Zurück nach oben <ArrowIcon direction="up"/></a></footer>
     </main>
   </div>;
 }
