@@ -1,9 +1,12 @@
 .site-loader { display: none; }
 html.is-loading { overflow: hidden; }
-.is-loading .site-loader { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; background: #f0cdbf; color: #651620; text-align: center; transition: opacity .35s ease; }
-.site-loader-wordmark { font: 400 clamp(23px, 5vw, 52px)/1.2 Georgia, serif; letter-spacing: -.035em; animation: loader-blink 1.6s ease-in-out infinite; }
-.site-loader-note, .site-loader-skip { font: 13px/1.5 Arial, sans-serif; }
-.site-loader-skip { border: 0; border-bottom: 1px solid currentColor; padding: 4px 0; background: transparent; color: inherit; cursor: pointer; }
-.site-loader.is-leaving { opacity: 0; pointer-events: none; }
-@keyframes loader-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
-@media (prefers-reduced-motion: reduce) { .site-loader-wordmark { animation: none; } .is-loading .site-loader { transition: none; } }
+.is-loading .site-loader { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 24px; background: #f0cdbf; color: #651620; text-align: center; }
+.loader-tree { width: clamp(80px, 18vw, 120px); height: auto; overflow: visible; color: #235d43; }
+.loader-tree path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.loader-tree-base { opacity: .2; }
+.loader-tree-outline { stroke-dasharray: 24 76; animation: tree-trace 2.4s linear infinite; }
+.loader-tree-sway { transform-origin: 60px 130px; animation: tree-sway 3s ease-in-out infinite; }
+.site-loader-skip { font: 13px/1.5 Arial, sans-serif; border: 0; border-bottom: 1px solid currentColor; padding: 4px 0; background: transparent; color: inherit; cursor: pointer; }
+@keyframes tree-trace { to { stroke-dashoffset: -100; } }
+@keyframes tree-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .loader-tree-outline, .loader-tree-sway { animation: none; } .loader-tree-outline { stroke-dasharray: none; } }
