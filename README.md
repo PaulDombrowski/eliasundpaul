@@ -74,7 +74,7 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/t
 `public/site-loader.js` reveals the main page when its first video can play and
 its window frame and fonts are ready. Later windows load independently. A skip
 button appears after seven seconds; a 15-second deadline prevents a stuck screen.
-The archived entries use the same loader for their first image and fonts.
+The tree loader appears only at the start of the main page; archived entries and later video windows have no loading overlay.
 
 The 2023/24 archive builds use optimized WebP images, intrinsic image dimensions,
 and native lazy loading below the first image. If regenerating those builds with
