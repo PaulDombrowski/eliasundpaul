@@ -7,6 +7,12 @@ import { currentPlaylist } from './currentPlaylist';
 import ScrollEffects from './components/ScrollEffects';
 import SnowEffect from './components/background';
 
+const windowVideos = {
+  2026: { src: '/window-2.mp4', poster: '/window-2-poster.jpg' },
+  2025: { src: '/window-3.mp4', poster: '/window-3-poster.jpg' },
+  2024: { src: '/window-4.mp4', poster: '/window-4-poster.jpg' },
+};
+
 const editions = [
   { year: 2026, title: currentPlaylist.title, front: '/9.png', back: '/10.png', portrait: true, current: true, id: currentPlaylist.spotify ? currentPlaylist.spotify.split('/playlist/')[1]?.split('?')[0] : undefined },
   { year: 2025, title: 'we prayed to archangel algorithm for sugarcoated christmas reveries', front: '/2025v.png', back: '/2025h.png', id: '0E7NMDAxrEIz2vvQGgUUJq' },
@@ -50,7 +56,7 @@ export default function App() {
     <main id="postcard-archive" className="red-archive" aria-label="Unser Weihnachtsarchiv">
       {editions.map(edition => <React.Fragment key={edition.year}>
         <ArchiveEntry edition={edition}/>
-        {[2026, 2025, 2024].includes(edition.year) && <div className="chapter-window"><WeirdVideoBackground repeated/></div>}
+        {windowVideos[edition.year] && <div className="chapter-window"><WeirdVideoBackground repeated {...windowVideos[edition.year]}/></div>}
       </React.Fragment>)}
       <footer className="archive-footer"><a href="#top">Zurück nach oben ↑</a></footer>
     </main>

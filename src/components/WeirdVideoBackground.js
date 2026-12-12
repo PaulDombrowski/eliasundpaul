@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { asset } from '../ChristmasBits';
 
-export default function WeirdVideoBackground({ repeated = false }) {
+export default function WeirdVideoBackground({ repeated = false, src = '/hero-smooth.mp4', poster = '/video-poster.jpg' }) {
   const videoRef = useRef(null);
   const visibleRef = useRef(!repeated);
   const [needsPlay, setNeedsPlay] = useState(false);
@@ -35,8 +35,8 @@ export default function WeirdVideoBackground({ repeated = false }) {
     <video
       ref={videoRef}
       className="hero-film"
-      src={asset('/hero-smooth.mp4')}
-      poster={asset('/video-poster.jpg')}
+      src={asset(src)}
+      poster={asset(poster)}
       autoPlay={!repeated} muted loop playsInline preload={repeated ? 'none' : 'auto'}
       aria-hidden="true"
       onCanPlay={play}
