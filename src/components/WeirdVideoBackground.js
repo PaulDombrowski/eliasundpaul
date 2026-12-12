@@ -4,6 +4,7 @@ import { asset } from '../ChristmasBits';
 export default function WeirdVideoBackground({ repeated = false }) {
   const videoRef = useRef(null);
   const visibleRef = useRef(!repeated);
+  const [ready, setReady] = useState(false);
   const [needsPlay, setNeedsPlay] = useState(false);
 
   const play = () => {
@@ -39,11 +40,13 @@ export default function WeirdVideoBackground({ repeated = false }) {
       poster={asset('/video-poster.jpg')}
       autoPlay={!repeated} muted loop playsInline preload={repeated ? 'none' : 'auto'}
       aria-hidden="true"
-      onCanPlay={play}
+      onCanPlay={() => { setReady(true); play(); }}
+      onError={() => setReady(true)}
       onPlaying={() => setNeedsPlay(false)}
     />
     <img className="hero-window-frame" src={asset('/hero-window-frame.png')} alt="" aria-hidden="true"/>
     <span className="hero-window-snow" aria-hidden="true"/>
+    {repeated && !ready && <span className="window-loading" role="status">weihnachtsbengels.gay<span>Video lädt …</span></span>}
     {needsPlay && <button className="hero-play" onClick={play}>Video starten ▷</button>}
   </div>;
 }

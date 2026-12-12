@@ -97,3 +97,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .chapter-window { display: grid; place-items: center; padding: clamp(48px, 8vw, 100px) 0; margin: 0 auto; max-width: 1160px; }
 .chapter-window .hero-window { width: min(100%, 400px); height: auto; max-width: 100%; }
 .chapter-window .hero-play { font-size: 16px; }
+
+.window-loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: max-content; max-width: 70%; padding: 10px 12px; background: #f0cdbfeb; color: #651620; border-radius: 6px; font: 16px/1.4 Georgia, serif; text-align: center; animation: window-loading-pulse 1.6s ease-in-out infinite; pointer-events: none; }
+.window-loading span { display: block; font: 11px/1.6 Arial, sans-serif; }
+@keyframes window-loading-pulse { 50% { opacity: .65; } }
+@media (prefers-reduced-motion: reduce) { .window-loading { animation: none; } }

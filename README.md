@@ -68,3 +68,19 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+## Loading and historical media
+
+`public/site-loader.js` reveals the main page when its first video can play and
+its window frame and fonts are ready. Later windows load independently. A skip
+button appears after seven seconds; a 15-second deadline prevents a stuck screen.
+The archived entries use the same loader for their first image and fonts.
+
+The 2023/24 archive builds use optimized WebP images, intrinsic image dimensions,
+and native lazy loading below the first image. If regenerating those builds with
+`scripts/restore-history.py`, run `scripts/optimize-history-media.py` with Pillow
+installed and then `python3 scripts/install-site-loader.py`. Commit the generated
+archive assets together with their HTML and asset manifests.
+
+Production publishes from `gh-pages`: after `npm run build`, run
+`npx gh-pages -d build`. Pushing `main` alone does not publish the website.
