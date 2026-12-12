@@ -2,17 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { asset } from '../ChristmasBits';
 
 const title = 'Lambs and Fish — Vela Pulsar (Ave Maria by Bach/Gounod)';
-const preferenceKey = 'christmas-music-enabled';
-function initiallyEnabled() {
-  try { return localStorage.getItem(preferenceKey) !== 'false'; }
-  catch { return true; }
-}
-
 export default function BackgroundMusic() {
   const audioRef = useRef(null);
-  const wanted = useRef(initiallyEnabled());
+  const wanted = useRef(true);
   const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(!wanted.current);
+  const [muted, setMuted] = useState(false);
   const [failed, setFailed] = useState(false);
   const soundOn = playing && !muted;
 
@@ -39,7 +33,6 @@ export default function BackgroundMusic() {
     wanted.current = !soundOn;
     audio.muted = !wanted.current;
     setMuted(!wanted.current);
-    try { localStorage.setItem(preferenceKey, String(wanted.current)); } catch {}
     if (wanted.current) audio.play()?.catch(() => setPlaying(false));
   };
 

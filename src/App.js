@@ -48,11 +48,11 @@ function ArchiveEntry({ edition }) {
 }
 
 export default function App() {
-  return <div className="christmas-film-page">
+  return <div className="christmas-film-page" id="top">
     <SnowEffect/>
     <BackgroundMusic/>
     <ScrollEffects/>
-    <section className="film-hero" id="top" aria-label="Weihnachtsvideo">
+    <section className="film-hero" aria-label="Weihnachtsvideo">
       <WeirdVideoBackground/>
       <a className="scroll-invitation" href="#postcard-archive" aria-label="Zum Postkartenarchiv scrollen"><span>scroll</span><span className="scroll-arrow" aria-hidden="true"><ArrowIcon direction="down"/></span></a>
     </section>

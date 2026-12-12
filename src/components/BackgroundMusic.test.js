@@ -9,7 +9,7 @@ beforeEach(() => {
 });
 afterEach(() => { play.mockRestore(); pause.mockRestore(); });
 
-test('tries autoplay, loops the song, and remembers an explicit mute', () => {
+test('tries autoplay, loops the song, and keeps an explicit mute during this visit', () => {
   const { container } = render(<BackgroundMusic/>);
   const audio = container.querySelector('audio');
   expect(play).toHaveBeenCalledTimes(1);
@@ -17,7 +17,6 @@ test('tries autoplay, loops the song, and remembers an explicit mute', () => {
   fireEvent.playing(audio);
   fireEvent.click(screen.getByRole('button', { name: 'Musik ausschalten' }));
   expect(audio.muted).toBe(true);
-  expect(localStorage.getItem('christmas-music-enabled')).toBe('false');
   fireEvent.pointerDown(document.body);
   expect(play).toHaveBeenCalledTimes(1);
   fireEvent.click(screen.getByRole('button', { name: 'Musik einschalten' }));
@@ -36,9 +35,9 @@ test('blocked autoplay can be started by tapping the speaker', async () => {
   expect(screen.getByRole('button', { name: 'Musik ausschalten' })).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('a remembered mute is respected on the next visit', () => {
+test('each visit starts enabled even if an old mute preference exists', () => {
   localStorage.setItem('christmas-music-enabled', 'false');
   const { container } = render(<BackgroundMusic/>);
-  expect(play).not.toHaveBeenCalled();
-  expect(container.querySelector('audio').muted).toBe(true);
+  expect(play).toHaveBeenCalledTimes(1);
+  expect(container.querySelector('audio').muted).toBe(false);
 });
