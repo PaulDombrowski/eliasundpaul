@@ -13,6 +13,14 @@ User-agent: SkypeUriPreview
 User-agent: Viber
 User-agent: Line
 User-agent: Snapchat
+User-agent: Applebot
+User-agent: Iframely
+User-agent: Embedly
+User-agent: vkShare
+User-agent: OdklBot
+User-agent: KakaoTalk
+User-agent: TeamsBot
+User-agent: Signal
 Disallow: /
 
 User-agent: *
